@@ -72,7 +72,11 @@
         // Open them with the normal article renderer so their full content is
         // displayed correctly in both Latest Content and the Archive.
         return attachCardBehavior(card, () => {
-            SakhaCore.openArticle(article, modal, modalTitle, modalBody);
+            if (isBiography) {
+                SakhaCore.openBiography(article, modal, modalTitle, modalBody);
+            } else {
+                SakhaCore.openArticle(article, modal, modalTitle, modalBody);
+            }
         });
     }
 
