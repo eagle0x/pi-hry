@@ -34,7 +34,7 @@
     function createArticleCard(article) {
         const isBiography = SakhaCore.isBiography(article);
         const card = document.createElement("article");
-        const cssClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet" })[article.category] || "";
+        const cssClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet", "जीवनी": "prasang" })[article.category] || "";
         card.className = `card modern-card ${cssClass}`;
         const top = document.createElement("div");
         top.className = "card-top";
@@ -164,8 +164,29 @@
         loadFooter();
         try {
             allArticles = await SakhaCore.loadArticles();
-            archivedArticles = allArticles.filter((article) => SakhaCore.isArchivedArticle(article));
-            archivedArticles.sort(SakhaCore.sortNewestFirst);
+    
+    // Use the same latest-three-month boundary as the homepage.
+    const availablePeriods = allArticles
+        .map((article) => SakhaCore.periodIndex(article))
+        .filter((index) => index !== null && Number.isFinite(index));
+    
+    const newestPeriod = availablePeriods.length
+        ? Math.max(...availablePeriods)
+        : null;
+    
+    const firstLatestPeriod = newestPeriod === null
+        ? null
+        : newestPeriod - 2;
+    
+    // Everything older than the latest three months belongs in the archive.
+    archivedArticles = newestPeriod === null
+        ? []
+        : allArticles.filter((article) => {
+            const index = SakhaCore.periodIndex(article);
+            return index !== null && index < firstLatestPeriod;
+        });
+    
+    archivedArticles.sort(SakhaCore.sortNewestFirst);
             populateYearFilter(archivedArticles);
             renderContent();
         } catch (error) {
