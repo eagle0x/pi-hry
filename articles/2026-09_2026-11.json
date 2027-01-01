@@ -6,11 +6,12 @@
       "description": "युग प्रवर्तक संन्यासी एवं युवा प्रेरणा",
       "file": "swamiji.json",
       "image": "images/swamiji.jpg",
-      "period": "2026-09"
+      "period": "2026-11",
     },
     {
         "id": 29,
         "title": "सुभाषित - नवंबर मास",
+        "period": "2026-11",
         "category": "सुभाषित",
         "description": "मातृभूमि के प्रति सर्वोच्च प्रेम का संदेश।",
         "content": [
@@ -26,6 +27,7 @@
     {
         "id": 28,
         "title": "अमृत वचन - नवंबर मास",
+        "period": "2026-11",
         "category": "अमृत वचन",
         "description": "समाज के सुख-दुख को अपनी अनुभूति मानकर संपूर्ण राष्ट्र के प्रति आत्मीयता विकसित करने का संदेश।",
         "content": [
@@ -41,6 +43,7 @@
     {
         "id": 27,
         "title": "गीत - नवंबर मास",
+        "period": "2026-11",
         "category": "गीत",
         "description": "देश, समाज और जन्मभूमि के प्रति कर्तव्य, त्याग और राष्ट्रसेवा की प्रेरणा देने वाला गीत।",
         "keywords": "patriotism, motherland, duty, sacrifice, nation service, society, dadhichi, chanakya, chandragupta, courage, inspiration",
@@ -73,11 +76,12 @@
       "description": "महिला शिक्षा, राष्ट्रसेवा और भारतीय पुनर्जागरण की अग्रदूत",
       "file": "nivedita.json",
       "image": "images/nivedita.jpg",
-      "period": "2026-11"
+      "period": "2026-10"
     },
     {
         "id": 24,
         "title": "सुभाषित - अक्टूबर मास",
+        "period": "2026-10",
         "category": "सुभाषित",
         "description": "धर्म और सत्य की रक्षा के लिए साहस एवं त्याग का संदेश देने वाला सुभाषित।",
         "content": [
@@ -94,6 +98,7 @@
     {
         "id": 23,
         "title": "अमृत वचन - अक्टूबर मास",
+        "period": "2026-10",
         "category": "अमृत वचन",
         "description": "दरिद्रों की सहायता के साथ उन्हें आत्मनिर्भर बनाने और स्थायी सामाजिक परिवर्तन का संदेश।",
         "content": [
@@ -107,6 +112,7 @@
     {
         "id": 22,
         "title": "गीत - अक्टूबर मास",
+        "period": "2026-10",
         "category": "गीत",
         "description": "राष्ट्रभक्ति, एकता, संगठन और देश जागरण की प्रेरणा देने वाला गीत।",
         "keywords": "patriotism, nation, national unity, organization, hindu organization, social harmony, awakening, india, राष्ट्रभक्ति, एकता",
@@ -138,11 +144,12 @@
       "description": "भारत के 11वें राष्ट्रपति और मिसाइल मैन डॉ. ए.पी.जे. अब्दुल कलाम का प्रेरणादायक जीवन परिचय।",
       "file": "apj.json",
       "image": "images/apj.jpg",
-      "period": "2026-10"
+      "period": "2026-09"
     },
     {
         "id": 19,
         "title": "सुभाषित - सितंबर मास",
+        "period": "2026-09",
         "category": "सुभाषित",
         "description": "ग्राम संगठन, संस्कार, शिक्षा एवं उत्सवों के महत्व पर आधारित सुभाषित।",
         "content": [
@@ -159,6 +166,7 @@
     {
         "id": 18,
         "title": "अमृत वचन - सितंबर मास",
+        "period": "2026-09",
         "category": "अमृत वचन",
         "description": "आंतरिक शक्ति, आत्मनिर्भरता और सेवा के माध्यम से समाज निर्माण का प्रेरणादायक संदेश।",
         "content": [
@@ -173,6 +181,7 @@
     {
         "id": 17,
         "title": "गीत - सितंबर मास",
+        "period": "2026-09",
         "category": "गीत",
         "description": "धर्म चेतना, संस्कार, संगठन, राष्ट्रभक्ति और ध्येयनिष्ठा की प्रेरणा देने वाला गीत।",
         "keywords": "dharma, dharma chetna, sanskar, shakha, sangh, discipline, dedication, hindu dharma, nation building, patriotism",
@@ -200,6 +209,7 @@
     {
         "id": 16,
         "title": "प्रेरक प्रसंग - सितंबर मास",
+        "period": "2026-09",
         "category": "प्रेरक प्रसंग",
         "description": "देशसेवा, राष्ट्रभक्ति और सामाजिक जागरण के लिए अपना जीवन समर्पित करने वाले लाला लाजपत राय का प्रेरक जीवन।",
         "keywords": "Lala Lajpat Rai, Punjab Kesari, freedom fighter, Indian independence, nationalism, Arya Samaj, Indian National Congress, Servants of the People Society, Simon Commission, Lahore, patriotism, social reform, education, journalism, देशभक्ति, राष्ट्रसेवा, स्वतंत्रता संग्राम",
