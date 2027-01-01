@@ -6,279 +6,104 @@
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#ea580c">
 <title>शाखा पुस्तिका</title>
-
 <link rel="icon" type="image/png" href="images/logo.png">
 <link rel="apple-touch-icon" href="images/logo.png">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
 <link rel="stylesheet" href="styles.css">
-
+<link rel="stylesheet" href="styles-additions.css">
 </head>
+<body class="home-page">
 
-<body  class="home-page">
-
-<!-- NAVBAR -->
 <header class="navbar">
-
-    <!-- Mobile Menu Button -->
-    <button id="menuBtn" class="menu-btn">
-        ☰
-    </button>
-<div class="logo">
-    <span class="logo-emoji">🚩</span>
-
-    <div class="logo-text">
-        <div class="logo-main" data-key="logo">
-            e-शाखा पुस्तिका
-        </div>
-
-        <div class="logo-sub" data-key="rss">
-            राष्ट्रीय स्वयंसेवक संघ, हरियाणा
+    <button id="menuBtn" class="menu-btn" aria-label="मेन्यू खोलें">☰</button>
+    <div class="logo">
+        <span class="logo-emoji">🚩</span>
+        <div class="logo-text">
+            <div class="logo-main" data-key="logo">e-शाखा पुस्तिका</div>
+            <div class="logo-sub" data-key="rss">राष्ट्रीय स्वयंसेवक संघ, हरियाणा</div>
         </div>
     </div>
-</div>
-
-<nav class="nav-links" id="navLinks">
-
-        <a href="index.html" class="nav-home" data-key="home">
-            मुख्य पृष्ठ
-        </a>
-        <a href="vimarsh.html" data-key="discourse">
-            विमर्श
-        </a>
-
-        <a href="https://panchjanya.com/" data-key="news">
-            समाचार
-        </a>
-
-        <a href="jiwani.html" data-key="biography">
-            जीवनी
-        </a>
-
-        <a href="panch-parivartan.html" data-key="panch">
-            पंच परिवर्तन
-        </a>
-        
-        <a href="articles/patrika.pdf" data-key="patrika">
-            अनुभूति e-पत्रिका
-        </a>
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html" class="nav-home" data-key="home">मुख्य पृष्ठ</a>
+        <a href="vimarsh.html" data-key="discourse">विमर्श</a>
+        <a href="https://panchjanya.com/" data-key="news">समाचार</a>
+        <a href="panch-parivartan.html" data-key="panch">पंच परिवर्तन</a>
+        <a href="puraleikh.html" data-key="archive">पुरालेख</a>
+        <a href="articles/patrika.pdf" data-key="patrika">अनुभूति e-पत्रिका</a>
     </nav>
-    <button id="themeBtn">🌙</button>
-
+    <button id="themeBtn" aria-label="थीम बदलें">🌙</button>
 </header>
 
-<!-- HERO -->
-
 <section class="hero">
-
-    <video
-        class="hero-video"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="metadata">
-
-        <source
-            src="videos/flag.mp4"
-            type="video/mp4">
-
+    <video class="hero-video" autoplay muted loop playsinline preload="metadata">
+        <source src="videos/flag.mp4" type="video/mp4">
     </video>
-
     <div class="hero-overlay"></div>
-
     <div class="hero-content">
-
         <h1 data-key="front">शाखा पुस्तिका</h1>
-
-        <p data-key="front1">
-            राष्ट्र प्रथम • चरित्र निर्माण • संगठन
-        </p>
-
+        <p data-key="front1">राष्ट्र प्रथम • चरित्र निर्माण • संगठन</p>
     </div>
-
 </section>
-
-
-<!-- SEARCH -->
 
 <section class="search-section">
-
-    <input
-        type="text"
-        id="searchInput"
-        placeholder="लेख, गीत खोजें..."
-    >
-
+    <input type="text" id="searchInput" data-placeholder-key="searchPlaceholder" placeholder="लेख, गीत और जीवनी खोजें..." autocomplete="off">
 </section>
 
-
-<!-- CATEGORY CHIPS -->
-
-<section class="categories">
-
-    <button class="chip active" data-category="सभी">सभी</button>
-    
-    <button class="chip" data-category="सुभाषित" data-key="subhasit">
-        सुभाषित
-    </button>
-    
-    <button class="chip" data-category="अमृत वचन" data-key="amrit">
-        अमृत वचन
-    </button>
-    
-    <button class="chip" data-category="गीत" data-key="geet">
-        गीत
-    </button>
-    
-    <button class="chip" data-category="प्रेरक प्रसंग" data-key="story">
-        प्रेरक प्रसंग
-    </button>
-
+<section class="categories" id="homeCategoryChips">
+    <button class="chip active" data-category="सभी" data-key="all">सभी</button>
+    <button class="chip" data-category="सुभाषित" data-key="subhasit">सुभाषित</button>
+    <button class="chip" data-category="अमृत वचन" data-key="amrit">अमृत वचन</button>
+    <button class="chip" data-category="गीत" data-key="geet">गीत</button>
+    <button class="chip" data-category="जीवनी" data-key="biography">जीवनी</button>
 </section>
 
-
-<!-- LATEST CONTENT -->
-
-<section class="section">
-
+<section class="section" id="latestSection">
     <div class="section-title">
-
         <h2 data-key="lcontent">नवीनतम सामग्री</h2>
-
+        <span class="section-note" id="latestPeriodNote"></span>
     </div>
-
-    <div id="latestContainer" class="card-grid">
-
-    </div>
-
+    <div id="latestContainer" class="card-grid"></div>
+    <p id="latestEmpty" class="archive-empty" hidden>इस श्रेणी में नवीनतम सामग्री उपलब्ध नहीं है।</p>
 </section>
 
-
-
-<!-- QUOTE OF THE DAY -->
+<section class="section" id="jiwaniSection">
+    <div class="section-title">
+        <h2 data-key="biographyTitle">महापुरुषों की जीवनी</h2>
+        <span class="section-note" data-key="biographyNote">पूरा जीवन परिचय पढ़ने के लिए नाम चुनें</span>
+    </div>
+    <div id="peopleContainer" class="card-grid"></div>
+    <p id="peopleEmpty" class="archive-empty" hidden>कोई जीवनी नहीं मिली।</p>
+</section>
 
 <section class="quote-section">
-
     <div class="quote-card">
-
-        <h2 id="dailyQuote">
-
-            उठो, जागो और लक्ष्य प्राप्ति तक मत रुको।
-
-        </h2>
-
-        <h4>
-            - स्वामी विवेकानंद
-        </h4>
-
+        <h2 id="dailyQuote">उठो, जागो और लक्ष्य प्राप्ति तक मत रुको।</h2>
+        <h4 id="dailyQuoteAuthor">- स्वामी विवेकानंद</h4>
     </div>
-
 </section>
-
-<!-- STATS -->
 
 <section class="stats">
-
-    <div class="stat">
-
-        <h3 id="totalArticles">
-            0
-        </h3>
-
-        <p data-key="content">लेख</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h3 id="totalSubhashit">
-            0
-        </h3>
-
-        <p data-key="subhasit">सुभाषित</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h3 id="totalSongs">
-            0
-        </h3>
-
-        <p data-key="geet">गीत</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h3 id="totalQuotes">
-            0
-        </h3>
-
-        <p data-key="amrit">अमृत वचन</p>
-
-    </div>
-
-    <div class="stat">
-
-        <h3 id="totalPrasang">
-            0
-        </h3>
-
-        <p data-key="story">प्रेरक प्रसंग</p>
-
-    </div>
-
+    <div class="stat"><h3 id="totalArticles">0</h3><p data-key="content">लेख</p></div>
+    <div class="stat"><h3 id="totalSubhashit">0</h3><p data-key="subhasit">सुभाषित</p></div>
+    <div class="stat"><h3 id="totalSongs">0</h3><p data-key="geet">गीत</p></div>
+    <div class="stat"><h3 id="totalQuotes">0</h3><p data-key="amrit">अमृत वचन</p></div>
+    <div class="stat"><h3 id="totalJiwani">0</h3><p data-key="biography">जीवनी</p></div>
 </section>
 
-
-<!-- FOOTER -->
-<script>
-fetch("footer.html")
-.then(res => res.text())
-.then(data => {
-
-    document.getElementById(
-        "footer-container"
-    ).innerHTML = data;
-
-    if(typeof updateLanguage === "function"){
-        updateLanguage();
-    }
-
-});
-</script>
 <div id="footer-container"></div>
 
-
-<!-- ARTICLE MODAL -->
-
-<div id="articleModal" class="modal">
-
+<div id="articleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="modal-content">
-
-        <span id="closeModal">
-            ×
-        </span>
-
-        <h2 id="modalTitle">
-
-        </h2>
-
-        <div id="modalBody">
-
-        </div>
-
+        <button id="closeModal" class="modal-close" aria-label="बंद करें">×</button>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
     </div>
-
 </div>
 
-<button id="floatingLangBtn" class="floating-lang-btn">
-    EN
-</button>
+<button id="floatingLangBtn" class="floating-lang-btn" type="button">EN</button>
+<script src="lang.js"></script>
+<script src="site-core.js"></script>
 <script src="script.js"></script>
 </body>
 </html>

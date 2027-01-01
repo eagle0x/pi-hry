@@ -1,757 +1,271 @@
-// DEVELOPMENT MODE ONLY
+/* Homepage logic: latest three months, biography cards, search, modal and statistics. */
+(function () {
+    "use strict";
 
-if ('serviceWorker' in navigator) {
+    const latestContainer = document.getElementById("latestContainer");
+    const peopleContainer = document.getElementById("peopleContainer");
+    const searchInput = document.getElementById("searchInput");
+    const modal = document.getElementById("articleModal");
+    const modalTitle = document.getElementById("modalTitle");
+    const modalBody = document.getElementById("modalBody");
+    const latestEmpty = document.getElementById("latestEmpty");
+    const peopleEmpty = document.getElementById("peopleEmpty");
+    const latestSection = document.getElementById("latestSection");
+    const biographySection = document.getElementById("jiwaniSection");
 
-    navigator.serviceWorker.getRegistrations()
-    .then(registrations => {
+    let allArticles = [];
+    let allPeople = [];
+    let latestArticles = [];
+    let activeCategory = "सभी";
+    let searchTerm = "";
 
-        for (const registration of registrations) {
+    function textMatches(value, query) {
+        return String(value ?? "").toLocaleLowerCase().includes(query);
+    }
 
-            registration.unregister();
+    function articleMatches(article, query) {
+        const haystack = [article.title, article.description, article.category, article.keywords,
+            ...(Array.isArray(article.content) ? article.content : [article.content])].join(" ");
+        return textMatches(haystack, query);
+    }
 
-        }
+    function personMatches(person, query) {
+        return textMatches(`${person.name || ""} ${person.description || ""}`, query);
+    }
 
-    });
+    function createArticleCard(article) {
+        const card = document.createElement("article");
+        const categoryClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet" })[article.category] || "";
+        card.className = `card modern-card ${categoryClass}`;
 
-    caches.keys().then(names => {
+        const top = document.createElement("div");
+        top.className = "card-top";
+        const badge = document.createElement("span");
+        badge.className = `card-category ${categoryClass}`;
+        badge.textContent = SakhaCore.displayCategory(article.category);
+        top.appendChild(badge);
 
-        names.forEach(name => {
+        const title = document.createElement("h3");
+        title.className = "card-title";
+        title.textContent = article.title || "";
 
-            caches.delete(name);
+        const description = document.createElement("p");
+        description.className = "card-desc";
+        description.textContent = article.description || "";
 
+        const footer = document.createElement("div");
+        footer.className = "card-footer";
+        footer.textContent = SiteLang.t("readMore");
+
+        card.append(top, title, description, footer);
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        const open = () => SakhaCore.openArticle(article, modal, modalTitle, modalBody);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open();
+            }
         });
-
-    });
-
-}
-const latestContainer =
-document.getElementById("latestContainer");
-
-/*const featuredContainer =
-document.getElementById("featuredContainer");
-
-const songsContainer =
-document.getElementById("songsContainer");*/
-
-const searchInput =
-document.getElementById("searchInput");
-
-const themeBtn =
-document.getElementById("themeBtn");
-const menuBtn =
-document.getElementById("menuBtn");
-
-const navLinks =
-document.getElementById("navLinks");
-const modal =
-document.getElementById("articleModal");
-
-const modalTitle =
-document.getElementById("modalTitle");
-
-const modalBody =
-document.getElementById("modalBody");
-
-const closeModal =
-document.getElementById("closeModal");
-
-let allArticles = [];
-
-/* -------------------------
-   MOBILE MENU
--------------------------- */
-
-menuBtn.addEventListener(
-"click",
-()=>{
-
-    navLinks.classList.toggle(
-    "show"
-    );
-
-});
-/* -------------------------
-   LANG BUTTON
--------------------------- */
-// const langBtn = document.getElementById("langBtn");
-
-// langBtn.addEventListener("click",()=>{
-
-//     const current =
-//     localStorage.getItem("language") || "hi";
-
-//     if(current === "hi"){
-
-//         const combo =
-//         document.querySelector(".goog-te-combo");
-
-//         if(!combo) return;
-
-//         combo.value = "en";
-//         combo.dispatchEvent(
-//             new Event("change")
-//         );
-
-//         localStorage.setItem(
-//             "language",
-//             "en"
-//         );
-
-//     }else{
-
-//     localStorage.setItem("language","hi");
-
-//     document.cookie =
-//         "googtrans=;path=/;expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-
-//     document.cookie =
-//         "googtrans=;domain=" +
-//         window.location.hostname +
-//         ";path=/;expires=Thu, 01 Jan 1970 00:00:00 UTC;";
-
-//     location.reload();
-
-// }
-
-// });
-
-// window.addEventListener("load",()=>{
-
-//     const saved =
-//     localStorage.getItem("language");
-
-//     if(saved !== "en") return;
-
-//     const interval = setInterval(()=>{
-
-//         const combo =
-//         document.querySelector(".goog-te-combo");
-
-//         if(combo){
-
-//             combo.value = "en";
-//             combo.dispatchEvent(new Event("change"));
-
-//             clearInterval(interval);
-
-//         }
-
-//     },500);
-
-// });
-
-/* -------------------------
-   DARK MODE
--------------------------- */
-
-if(localStorage.getItem("theme") === "dark"){
-    document.body.classList.add("dark");
-}
-
-themeBtn.addEventListener("click",()=>{
-
-    document.body.classList.toggle("dark");
-
-    localStorage.setItem(
-        "theme",
-        document.body.classList.contains("dark")
-        ? "dark"
-        : "light"
-    );
-
-});
-
-
-
-/* -------------------------
-   LOAD JSON
--------------------------- */
-
-async function loadContent(){
-
-    try{
-
-        const res =
-        await fetch("articles/content.json");
-
-        const data =
-        await res.json();
-
-        allArticles = data;
-
-        renderArticles(data);
-
-        updateStats(data);
-
-    }
-    catch(err){
-
-        console.error(err);
-
+        return card;
     }
 
-}
-
-
-
-/* -------------------------
-   RENDER
--------------------------- */
-
-function renderArticles(data){
-
-    latestContainer.innerHTML = "";
-
-    [...data]
-        .sort((a, b) => b.id - a.id)
-        .forEach(article => {
-
-            latestContainer.appendChild(
-                createCard(article)
-            );
-
+    function createBiographyCard(person) {
+        const card = document.createElement("article");
+        card.className = "card bio-text-card";
+        const body = document.createElement("div");
+        body.className = "card-body";
+        const title = document.createElement("h3");
+        title.textContent = person.name || "";
+        const description = document.createElement("p");
+        description.textContent = person.description || "";
+        const link = document.createElement("div");
+        link.className = "bio-card-link";
+        link.textContent = SiteLang.t("readBiography");
+        body.append(title, description, link);
+        card.appendChild(body);
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        const open = () => SakhaCore.openBiography(person, modal, modalTitle, modalBody);
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open();
+            }
         });
-
-}
-
-
-
-/* -------------------------
-   CARD
--------------------------- */
-
-function createCard(article){
-
-    const div = document.createElement("div");
-
-    let categoryClass = "";
-
-    switch(article.category){
-
-        case "सुभाषित":
-            categoryClass = "subhashit";
-            break;
-
-        case "अमृत वचन":
-            categoryClass = "amrit";
-            break;
-
-        case "गीत":
-            categoryClass = "geet";
-            break;
-
-        case "प्रेरक प्रसंग":
-            categoryClass = "prasang";
-            break;
+        return card;
     }
 
-    div.className =
-    `card modern-card ${categoryClass}`;
-
-    div.innerHTML = `
-
-        <div class="card-top">
-
-            <span class="card-category ${categoryClass}">
-                ${article.category}
-            </span>
-
-        </div>
-
-        <h3 class="card-title">
-            ${article.title}
-        </h3>
-
-        <p class="card-desc">
-            ${article.description}
-        </p>
-
-        <div class="card-footer">
-            पूरा पढ़ें →
-        </div>
-
-    `;
-
-    div.addEventListener("click",()=>{
-
-        openArticle(article);
-
-    });
-
-    return div;
-}
-
-
-/* -------------------------
-   OPEN ARTICLE
--------------------------- */
-
-function openArticle(article){
-
-    modal.style.display = "block";
-
-    document.body.style.overflow = "hidden";
-
-    modalTitle.innerText = article.title;
-
-    const formattedContent = Array.isArray(article.content)
-    ? article.content.map(line => {
-
-        line = String(line).trim();
-
-        // blank line
-        if(line === ""){
-            return "<div class='content-space'></div>";
+    function renderArticles() {
+        latestContainer.innerHTML = "";
+        let visible = latestArticles.filter((article) => article.category !== "प्रेरक प्रसंग");
+        if (activeCategory !== "सभी" && activeCategory !== "जीवनी") {
+            visible = visible.filter((article) => article.category === activeCategory);
         }
+        if (searchTerm) visible = visible.filter((article) => articleMatches(article, searchTerm));
 
-        // भावार्थ heading
-        if(
-            line === "भावार्थ :" ||
-            line === "भावार्थ:"
-        ){
-            return `
-                <p class="content-line bhaavarth-title">
-                    ${line}
-                </p>
-            `;
-        }
-        if(line === "गीत सुनें:"){
-        return `
-            <p class="content-line left-content">
-                ${line}
-            </p>
-            `;
-        }
-
-        // youtube links
-        if(/^https?:\/\/\S+$/i.test(line)){
-            return `
-                <p class="content-line left-content">
-                    <a href="${line}"
-                       target="_blank"
-                       rel="noopener noreferrer">
-                       ${line}
-                    </a>
-                </p>
-            `;
-        }
-
-        return `
-            <p class="content-line">
-                ${line}
-            </p>
-        `;
-
-    }).join("")
-
-    : `<p class="content-line">${article.content}</p>`;
-
-    modalBody.innerHTML = `
-
-        <p class="modal-category">
-            ${article.category}
-        </p>
-
-        <div class="article-content ${
-            article.category === "सुभाषित" ||
-            article.category === "अमृत वचन" ||
-            article.category === "गीत"
-                ? "center-content"
-                : ""
-        }">
-
-            ${formattedContent}
-
-        </div>
-
-    `;
-}
-
-
-/* -------------------------
-   CLOSE MODAL
--------------------------- */
-
-closeModal.onclick = ()=>{
-
-    modal.style.display = "none";
-
-    document.body.style.overflow = "";
-
-};
-
-window.onclick = e=>{
-
-    if(e.target === modal){
-
-        modal.style.display = "none";
-
-        document.body.style.overflow = "";
-
+        if (activeCategory === "जीवनी") visible = [];
+        visible.sort(SakhaCore.sortNewestFirst).forEach((article) => latestContainer.appendChild(createArticleCard(article)));
+        latestEmpty.hidden = visible.length !== 0;
+        latestEmpty.textContent = searchTerm ? SiteLang.t("noResults") : SiteLang.t("archiveEmpty");
+        latestSection.hidden = activeCategory === "जीवनी";
     }
 
-};
+    function renderPeople() {
+        peopleContainer.innerHTML = "";
+        const visible = allPeople.filter((person) => !searchTerm || personMatches(person, searchTerm));
+        visible.forEach((person) => peopleContainer.appendChild(createBiographyCard(person)));
+        peopleEmpty.hidden = visible.length !== 0;
+        peopleEmpty.textContent = searchTerm ? SiteLang.t("noResults") : SiteLang.t("biographyUnavailable");
+        biographySection.hidden = activeCategory !== "सभी" && activeCategory !== "जीवनी" && !searchTerm;
+    }
 
+    function updateStats() {
+        const set = (id, value) => {
+            const element = document.getElementById(id);
+            if (element) element.textContent = String(value);
+        };
+        set("totalArticles", allArticles.length);
+        set("totalSubhashit", allArticles.filter((item) => item.category === "सुभाषित").length);
+        set("totalSongs", allArticles.filter((item) => item.category === "गीत").length);
+        set("totalQuotes", allArticles.filter((item) => item.category === "अमृत वचन").length);
+        set("totalJiwani", allPeople.length);
+    }
 
-
-/* -------------------------
-   SEARCH
--------------------------- */
-
-const categoryAliases = {
-
-    "गीत":
-    "song geet prayer",
-
-    "सुभाषित":
-    "subhashit sanskrit quote thought",
-
-    "अमृत वचन":
-    "quote inspiration motivation",
-
-    "प्रेरक प्रसंग":
-    "story incident inspiration",
-
-};
-
-searchInput.addEventListener("input",()=>{
-
-    const query =
-    searchInput.value.toLowerCase();
-
-    const filtered =
-    allArticles.filter(article=>{
-
-        const aliases =
-
-            categoryAliases[
-                article.category
-            ] || "";
-
-        return (
-
-            article.title
-            .toLowerCase()
-            .includes(query)
-
-            ||
-
-            article.description
-            .toLowerCase()
-            .includes(query)
-
-            ||
-
-            article.category
-            .toLowerCase()
-            .includes(query)
-
-            ||
-
-            aliases
-            .toLowerCase()
-            .includes(query)
-
-            ||
-
-            (
-                article.keywords || ""
-            )
-            .toLowerCase()
-            .includes(query)
-
-        );
-
-    });
-
-    renderArticles(filtered);
-
-});
-
-/* -------------------------
-   FILTER CHIPS
--------------------------- */
-
-const chips =
-document.querySelectorAll(".chip");
-
-chips.forEach(chip=>{
-
-    chip.addEventListener("click",()=>{
-
-        chips.forEach(c=>{
-            c.classList.remove("active");
+    function setActiveChip(category) {
+        document.querySelectorAll("#homeCategoryChips .chip").forEach((chip) => {
+            chip.classList.toggle("active", chip.dataset.category === category);
         });
+    }
 
-        chip.classList.add("active");
+    function setupCategoryChips() {
+        document.querySelectorAll("#homeCategoryChips .chip").forEach((chip) => {
+            chip.addEventListener("click", () => {
+                activeCategory = chip.dataset.category || "सभी";
+                setActiveChip(activeCategory);
+                renderArticles();
+                renderPeople();
+                if (activeCategory === "जीवनी") {
+                    biographySection.hidden = false;
+                    biographySection.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else if (activeCategory !== "सभी") {
+                    latestSection.hidden = false;
+                    latestSection.scrollIntoView({ behavior: "smooth", block: "start" });
+                } else {
+                    latestSection.hidden = false;
+                }
+            });
+        });
+    }
 
-        const category =
-        chip.dataset.category;
+    function setupModal() {
+        const closeButton = document.getElementById("closeModal");
+        if (closeButton) closeButton.addEventListener("click", () => SakhaCore.closeModal(modal));
+        modal.addEventListener("click", (event) => {
+            if (event.target === modal) SakhaCore.closeModal(modal);
+        });
+        document.addEventListener("keydown", (event) => {
+            if (event.key === "Escape" && modal.style.display === "block") SakhaCore.closeModal(modal);
+        });
+    }
 
-        if(category === "सभी"){
-            renderArticles(allArticles);
-            return;
+    function setupThemeAndMenu() {
+        if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+        const themeButton = document.getElementById("themeBtn");
+        if (themeButton) {
+            themeButton.addEventListener("click", () => {
+                document.body.classList.toggle("dark");
+                localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+            });
         }
-
-        const filtered =
-        allArticles.filter(item =>
-            item.category === category
-        );
-
-        renderArticles(filtered);
-
-    });
-
-});
-
-
-
-/* -------------------------
-   STATS
--------------------------- */
-
-function updateStats(data){
-
-    document.getElementById(
-    "totalArticles"
-    ).innerText =
-    data.length;
-
-    document.getElementById(
-    "totalSubhashit"
-    ).innerText =
-    data.filter(
-    a => a.category === "सुभाषित"
-    ).length;
-
-    document.getElementById(
-    "totalSongs"
-    ).innerText =
-    data.filter(
-    a => a.category === "गीत"
-    ).length;
-
-    document.getElementById(
-    "totalQuotes"
-    ).innerText =
-    data.filter(
-    a => a.category === "अमृत वचन"
-    ).length;
-
-    document.getElementById(
-    "totalPrasang"
-    ).innerText =
-    data.filter(
-    a => a.category === "प्रेरक प्रसंग"
-    ).length;
-}
-
-
-
-/* -------------------------
-   RANDOM QUOTE
--------------------------- */
-
-function randomQuote(){
-
-const quotes = [
-
-"उठो जागो और लक्ष्य प्राप्ति तक मत रुको।",
-
-"स्वयं को कमजोर समझना सबसे बड़ा पाप है।",
-
-"एक विचार लो, उसी विचार को अपना जीवन बना लो।",
-
-"राष्ट्र सर्वोपरि है।",
-
-"चरित्र ही मनुष्य की सबसे बड़ी शक्ति है।"
-
-];
-
-document.getElementById(
-"dailyQuote"
-).innerText =
-
-quotes[
-Math.floor(
-Math.random() *
-quotes.length
-)
-];
-
-}
-
-randomQuote();
-
-/* -------------------------
-   lang
--------------------------- */
-const translations = {
-
-    hi: {
-
-        logo: "e-शाखा पुस्तिका",
-        front: "शाखा पुस्तिका",
-        front1: "राष्ट्र प्रथम • चरित्र निर्माण • संगठन",
-        rss: "राष्ट्रीय स्वयंसेवक संघ, हरियाणा",
-        content: "लेख",
-        lcontent:"नवीनतम सामग्री",
-
-        home: "मुख्य पृष्ठ",
-        discourse: "विमर्श",
-        activities: "गतिविधियां",
-        news: "समाचार",
-        biography: "जीवनी",
-        panch: "पंच परिवर्तन",
-        patrika: "अनुभूति e-पत्रिका",
-
-        all:"सभी",
-        subhasit: "सुभाषित",
-        amrit: "अमृत वचन",
-        geet: "गीत",
-        story: "प्रेरक प्रसंग",
-        name: "शाखा पुस्तिका डिजिटल संस्करण",
-        contact: "संपर्क करें..."
-    },
-
-    en: {
-
-        logo: "e-Shakha Pustika",
-        front: "Shakha Pustika",
-        front1: "Nation First • Character Building • Organization",
-        rss: "Rashtriya Swayamsevak Sangh, Haryana",
-        content: "Content",
-        lcontent:"Latest Content",
-        home: "Home",
-        discourse: "Discourse",
-        activities: "Activities",
-        news: "News",
-        biography: "Biography",
-        panch: "Panch Parivartan",
-        patrika: "Anubhuti e-Magazine",
-
-        all:"All",
-        subhasit: "Subhashit",
-        amrit: "Amrit Vachan",
-        geet: "Geet",
-        story: "Inspirational Stories",
-        name: "Shakha Pustika Digital Edition",
-        contact: "Contact us..."
-
+        const menuButton = document.getElementById("menuBtn");
+        const navLinks = document.getElementById("navLinks");
+        if (menuButton && navLinks) menuButton.addEventListener("click", () => navLinks.classList.toggle("show"));
     }
 
-};
-
-let lang =
-localStorage.getItem("lang") || "hi";
-
-function applyLanguage(){
-    document.querySelectorAll(".chip").forEach(chip => {
-
-    const cat = chip.dataset.category;
-
-    if(lang === "en"){
-
-        if(cat === "सभी") chip.textContent = "All";
-        if(cat === "सुभाषित") chip.textContent = "Subhashit";
-        if(cat === "अमृत वचन") chip.textContent = "Amrit Vachan";
-        if(cat === "गीत") chip.textContent = "Geet";
-        if(cat === "प्रेरक प्रसंग") chip.textContent = "Inspirational Stories";
-
-    }else{
-
-        chip.textContent = cat;
-
+    function setupSearch() {
+        searchInput.addEventListener("input", () => {
+            searchTerm = searchInput.value.trim().toLocaleLowerCase();
+            if (searchTerm) {
+                activeCategory = "सभी";
+                setActiveChip("सभी");
+            }
+            renderArticles();
+            renderPeople();
+            if (searchTerm) biographySection.hidden = false;
+        });
     }
 
-});
-    document
-    .querySelectorAll("[data-key]")
-    .forEach(el => {
+    function loadFooter() {
+        fetch("footer.html")
+            .then((response) => response.ok ? response.text() : "")
+            .then((html) => {
+                const target = document.getElementById("footer-container");
+                if (target && html) {
+                    target.innerHTML = html;
+                    SiteLang.apply(target);
+                }
+            })
+            .catch((error) => console.warn("Footer could not be loaded", error));
+    }
 
-        const key = el.dataset.key;
+    function registerServiceWorker() {
+        if (!("serviceWorker" in navigator)) return;
+        if (location.protocol !== "https:" && location.hostname !== "localhost" && location.hostname !== "127.0.0.1") return;
+        navigator.serviceWorker.register("./sw.js")
+            .then((registration) => registration.update())
+            .catch((error) => console.warn("Service worker registration failed", error));
+    }
 
-        if(
-            translations[lang] &&
-            translations[lang][key]
-        ){
-            el.textContent =
-            translations[lang][key];
+    function randomQuote() {
+        const quotes = [
+            ["उठो, जागो और लक्ष्य प्राप्ति तक मत रुको।", "- स्वामी विवेकानंद"],
+            ["स्वयं को कमजोर समझना सबसे बड़ा पाप है।", "- स्वामी विवेकानंद"],
+            ["एक विचार लो, उसी विचार को अपना जीवन बना लो।", "- स्वामी विवेकानंद"],
+            ["राष्ट्र सर्वोपरि है।", ""],
+            ["चरित्र ही मनुष्य की सबसे बड़ी शक्ति है।", ""]
+        ];
+        const selected = quotes[Math.floor(Math.random() * quotes.length)];
+        document.getElementById("dailyQuote").textContent = selected[0];
+        document.getElementById("dailyQuoteAuthor").textContent = selected[1];
+    }
+
+    async function init() {
+        setupThemeAndMenu();
+        setupModal();
+        setupCategoryChips();
+        setupSearch();
+        loadFooter();
+        randomQuote();
+
+        try {
+            const results = await Promise.all([SakhaCore.loadArticles(), SakhaCore.loadPeople()]);
+            allArticles = results[0];
+            allPeople = results[1];
+            const current = new Date();
+            latestArticles = allArticles.filter((article) => SakhaCore.isInLatestWindow(article, current));
+            latestArticles.sort(SakhaCore.sortNewestFirst);
+            const note = document.getElementById("latestPeriodNote");
+            if (note) note.textContent = SiteLang.t("latestWindow");
+            updateStats();
+            renderArticles();
+            renderPeople();
+        } catch (error) {
+            console.error("Homepage data loading failed", error);
+            latestContainer.innerHTML = `<p class="archive-empty">${SakhaCore.escapeHTML(SiteLang.t("noResults"))}</p>`;
         }
-
-    });
-
-    const btn =
-    document.getElementById(
-    "floatingLangBtn"
-    );
-
-    if(btn){
-
-        btn.textContent =
-        lang === "hi"
-        ? "EN"
-        : "हि";
-
+        registerServiceWorker();
     }
 
-}
-
-applyLanguage();
-
-const floatingBtn =
-document.getElementById(
-"floatingLangBtn"
-);
-
-if(floatingBtn){
-
-    floatingBtn.addEventListener(
-    "click",
-    () => {
-
-        lang =
-        lang === "hi"
-        ? "en"
-        : "hi";
-
-        localStorage.setItem(
-        "lang",
-        lang
-        );
-
-        applyLanguage();
-
-    }
-    );
-
-}
-/* -------------------------
-   CHECK FOR UPDATES
--------------------------- */
-
-if("serviceWorker" in navigator){
-
-    navigator.serviceWorker
-    .register("./sw.js")
-
-    .then(reg => {
-
-        reg.update();
-
-        setInterval(() => {
-
-            reg.update();
-
-        }, 300000);
-
+    window.addEventListener("site-language-change", () => {
+        renderArticles();
+        renderPeople();
+        updateStats();
+        const note = document.getElementById("latestPeriodNote");
+        if (note) note.textContent = SiteLang.t("latestWindow");
     });
 
-}
-
-
-/* -------------------------
-   INIT
--------------------------- */
-
-loadContent();
+    init();
+})();

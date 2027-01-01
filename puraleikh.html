@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#ea580c">
+<title>पुरालेख | शाखा पुस्तिका</title>
+<link rel="icon" type="image/png" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles-additions.css">
+</head>
+<body class="archive-page">
+<header class="navbar">
+    <button id="menuBtn" class="menu-btn" aria-label="मेन्यू खोलें">☰</button>
+    <div class="logo">
+        <span class="logo-emoji">🚩</span>
+        <div class="logo-text">
+            <div class="logo-main" data-key="logo">e-शाखा पुस्तिका</div>
+            <div class="logo-sub" data-key="rss">राष्ट्रीय स्वयंसेवक संघ, हरियाणा</div>
+        </div>
+    </div>
+    <nav class="nav-links" id="navLinks">
+        <a href="index.html" data-key="home">मुख्य पृष्ठ</a>
+        <a href="vimarsh.html" data-key="discourse">विमर्श</a>
+        <a href="https://panchjanya.com/" data-key="news">समाचार</a>
+        <a href="panch-parivartan.html" data-key="panch">पंच परिवर्तन</a>
+        <a href="puraleikh.html" class="active" data-key="archive">पुरालेख</a>
+        <a href="articles/patrika.pdf" data-key="patrika">अनुभूति e-पत्रिका</a>
+    </nav>
+    <button id="themeBtn" aria-label="थीम बदलें">🌙</button>
+</header>
+
+<section class="archive-hero">
+    <h1 data-key="archiveTitle">पुरालेख</h1>
+    <p data-key="archiveSubtitle">शाखा पुस्तिका की पुरानी सामग्री और जीवनियाँ</p>
+</section>
+
+<section class="archive-main">
+    <div class="archive-tabs" role="tablist">
+        <button class="archive-tab active" id="contentTab" data-tab="content" data-key="archiveContentTab" role="tab" aria-selected="true">पुरानी सामग्री</button>
+        <button class="archive-tab" id="biographyTab" data-tab="biography" data-key="archiveBioTab" role="tab" aria-selected="false">जीवनी संग्रह</button>
+    </div>
+
+    <div class="archive-toolbar">
+        <input id="archiveSearch" type="search" data-placeholder-key="archiveSearch" placeholder="पुराने लेख, गीत और जीवनियाँ खोजें..." autocomplete="off">
+        <select id="archiveYearFilter" aria-label="वर्ष चुनें">
+            <option value="all">सभी वर्ष</option>
+        </select>
+    </div>
+
+    <div id="archiveContentPanel">
+        <div class="archive-categories" id="archiveCategoryChips">
+            <button class="chip active" data-category="सभी" data-key="archiveAll">सभी</button>
+            <button class="chip" data-category="सुभाषित" data-key="subhasit">सुभाषित</button>
+            <button class="chip" data-category="अमृत वचन" data-key="amrit">अमृत वचन</button>
+            <button class="chip" data-category="गीत" data-key="geet">गीत</button>
+            <button class="chip" data-category="प्रेरक प्रसंग" data-key="archiveOther">पुराने लेख</button>
+        </div>
+        <p id="archiveContentSummary" class="archive-summary"></p>
+        <div id="archiveContentContainer"></div>
+        <p id="archiveContentEmpty" class="archive-empty" hidden></p>
+    </div>
+
+    <div id="archiveBiographyPanel" hidden>
+        <p class="archive-summary" data-key="archiveBioIntro">यहाँ उपलब्ध सभी जीवनियाँ देखी जा सकती हैं।</p>
+        <div id="archivePeopleContainer" class="card-grid"></div>
+        <p id="archivePeopleEmpty" class="archive-empty" hidden></p>
+    </div>
+</section>
+
+<div id="footer-container"></div>
+
+<div id="articleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-content">
+        <button id="closeModal" class="modal-close" aria-label="बंद करें">×</button>
+        <h2 id="modalTitle"></h2>
+        <div id="modalBody"></div>
+    </div>
+</div>
+
+<button id="floatingLangBtn" class="floating-lang-btn" type="button">EN</button>
+<script src="lang.js"></script>
+<script src="site-core.js"></script>
+<script src="puraleikh.js"></script>
+</body>
+</html>
