@@ -320,8 +320,24 @@
         grid-template-columns: 1fr;
     }
 }
-.archive-page .card-category.prasang {
-    background: #ffedd5;
-    color: #ea580c;
-    border: 1px solid #ea580c;
+/* Biography category – orange */
+.chip[data-category="जीवनी"] {
+    border-color: #ea580c;
+}
+
+.chip[data-category="जीवनी"].active {
+    background: #ea580c;
+    border-color: #ea580c;
+    color: #fff;
+}
+
+/* पुराने लेख – neutral border, no category colour */
+.chip[data-category="प्रेरक प्रसंग"] {
+    border-color: var(--border);
+}
+
+.chip[data-category="प्रेरक प्रसंग"].active {
+    background: var(--card);
+    border-color: var(--border);
+    color: var(--text);
 }
