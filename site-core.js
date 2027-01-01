@@ -68,40 +68,65 @@
         return response.json();
     }
 
+    
     async function loadArticles() {
         let manifest;
+    
         try {
             manifest = await fetchJSON("articles/manifest.json");
         } catch (error) {
-            console.warn("Article manifest not found; trying the legacy content.json.", error);
+            console.warn("Article manifest not found; trying legacy content.json.", error);
             const legacy = await fetchJSON("articles/content.json");
             return (Array.isArray(legacy) ? legacy : []).map(attachPeriod);
         }
-
+    
         const files = Array.isArray(manifest.files) ? manifest.files : [];
         if (!files.length) return [];
-
+    
         const loaded = await Promise.all(files.map(async (entry) => {
-            const file = typeof entry === "string" ? entry : (entry.file || entry.path);
+            const file = typeof entry === "string"
+                ? entry
+                : (entry.file || entry.path);
+    
             if (!file) return [];
+    
+            // Read the starting period from filenames such as:
+            // 2026-12_2027-02.json
+            const match = file.match(/(\d{4}-\d{2})_(\d{4}-\d{2})\.json$/i);
+            const archiveStart = match ? match[1] : null;
+    
             try {
-                const items = await fetchJSON(`articles/${file.replace(/^\//, "")}`);
-                if (!Array.isArray(items)) throw new Error(`${file} must contain a JSON array`);
-                return items;
+                const items = await fetchJSON(`articles/${file.replace(/^\/+/, "")}`);
+    
+                if (!Array.isArray(items)) {
+                    throw new Error(`${file} must contain a JSON array`);
+                }
+    
+                return items.map((article) => ({
+                    ...article,
+                    _period: periodFromArticle(article) || archiveStart
+                }));
+    
             } catch (error) {
                 console.error(`Failed to load article file: ${file}`, error);
                 return [];
             }
         }));
-
+    
         const byId = new Map();
         const noId = [];
+    
         loaded.flat().forEach((article) => {
-            if (article && article.id !== undefined && article.id !== null) byId.set(String(article.id), article);
-            else noId.push(article);
+            if (article && article.id !== undefined && article.id !== null) {
+                byId.set(String(article.id), article);
+            } else {
+                noId.push(article);
+            }
         });
-        return [...byId.values(), ...noId].map(attachPeriod);
+    
+        return [...byId.values(), ...noId];
     }
+
 
     function isBiography(item) {
         return Boolean(item && (
