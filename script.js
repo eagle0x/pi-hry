@@ -44,7 +44,12 @@
     function createArticleCard(article) {
         const isBiography = SakhaCore.isBiography(article);
         const card = document.createElement("article");
-        const categoryClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet" })[article.category] || "";
+        const categoryClass = ({
+            "सुभाषित": "subhashit",
+            "अमृत वचन": "amrit",
+            "गीत": "geet",
+            "जीवनी": "prasang"
+        })[article.category] || "";
         card.className = `card modern-card ${categoryClass}`;
 
         const top = document.createElement("div");
