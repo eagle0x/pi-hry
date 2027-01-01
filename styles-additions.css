@@ -320,3 +320,8 @@
         grid-template-columns: 1fr;
     }
 }
+.archive-page .card-category.prasang {
+    background: #ffedd5;
+    color: #ea580c;
+    border: 1px solid #ea580c;
+}
