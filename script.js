@@ -56,7 +56,7 @@
 
         const title = document.createElement("h3");
         title.className = "card-title";
-        title.textContent = article.title || article.name || "";
+        title.textContent = isBiography     ? (article.name || article.title || "")     : (article.title || article.name || "");
 
         const description = document.createElement("p");
         description.className = "card-desc";
