@@ -1,4 +1,4 @@
-const CACHE_NAME = "sakha-pustika-v4";
+const CACHE_NAME = "sakha-pustika-v5";
 const APP_SHELL = [
     "./",
     "./index.html",

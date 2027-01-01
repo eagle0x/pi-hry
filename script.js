@@ -67,12 +67,12 @@
         footer.textContent = isBiography ? SiteLang.t("readBiography") : SiteLang.t("readMore");
 
         card.append(top, title, description, footer);
+        // Biography entries stored in the monthly articles JSON are article
+        // records (title/category/period/content), not people.json profiles.
+        // Open them with the normal article renderer so their full content is
+        // displayed correctly in both Latest Content and the Archive.
         return attachCardBehavior(card, () => {
-            if (isBiography) {
-                SakhaCore.openBiography(article, modal, modalTitle, modalBody);
-            } else {
-                SakhaCore.openArticle(article, modal, modalTitle, modalBody);
-            }
+            SakhaCore.openArticle(article, modal, modalTitle, modalBody);
         });
     }
 
@@ -213,10 +213,13 @@
                 .filter((index) => index !== null && Number.isFinite(index));
             const newestPeriod = availablePeriods.length ? Math.max(...availablePeriods) : null;
             const firstVisiblePeriod = newestPeriod === null ? null : newestPeriod - 2;
-            latestArticles = newestPeriod === null ? [] : allArticles.filter((article) => {
-                const index = SakhaCore.periodIndex(article);
-                return index !== null && index >= firstVisiblePeriod && index <= newestPeriod;
-            });
+            latestArticles = newestPeriod === null
+                ? [...allArticles]
+                : allArticles.filter((article) => {
+                    const index = SakhaCore.periodIndex(article);
+                    // Keep undated records visible rather than silently losing them.
+                    return index === null || (index >= firstVisiblePeriod && index <= newestPeriod);
+                });
             latestArticles.sort(SakhaCore.sortNewestFirst);
             const note = document.getElementById("latestPeriodNote");
             if (note) note.textContent = SiteLang.t("latestWindow");
