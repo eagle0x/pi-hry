@@ -7,7 +7,25 @@
       "description": "भारत के 11वें राष्ट्रपति और मिसाइल मैन डॉ. ए.पी.जे. अब्दुल कलाम का प्रेरणादायक जीवन परिचय।",
       "file": "apj.json",
       "image": "images/apj.jpg",
+      "period": "2026-10"
+    },
+    {
+      "id": 51,
+      "title": "जीवनी - भगिनी निवेदिता",
+      "category": "जीवनी",
+      "description": "महिला शिक्षा, राष्ट्रसेवा और भारतीय पुनर्जागरण की अग्रदूत",
+      "file": "nivedita.json",
+      "image": "images/nivedita.jpg",
       "period": "2026-11"
+    },
+    {
+      "id": 52,
+      "title": "जीवनी - स्वामी विवेकानंद",
+      "category": "जीवनी",
+      "description": "युग प्रवर्तक संन्यासी एवं युवा प्रेरणा",
+      "file": "swamiji.json",
+      "image": "images/swamiji.jpg",
+      "period": "2026-09"
     },
     {
         "id": 24,
