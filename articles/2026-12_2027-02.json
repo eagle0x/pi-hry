@@ -1,7 +1,7 @@
 [
     
     {
-        "id": 29,
+        "id": 45,
         "type": "biography",
         "category": "जीवनी",
         "period": "2027-01",
@@ -12,7 +12,7 @@
         "keywords": "महादेवी वर्मा, हिंदी साहित्य, छायावाद, महिला शिक्षा, भारतीय संस्कृति, Mahadevi Verma"
     },
     {
-        "id": 25,
+        "id": 40,
         "type": "biography",
         "category": "जीवनी",
         "period": "2026-12",
@@ -23,7 +23,7 @@
         "keywords": "नेताजी सुभाष चंद्र बोस, आजाद हिंद फौज, INA, स्वतंत्रता संग्राम, राष्ट्रभक्ति, Netaji Subhas Chandra Bose"
     },
     {
-        "id": 33,
+        "id": 35,
         "type": "biography",
         "category": "जीवनी",
         "period": "2027-02",
@@ -34,7 +34,7 @@
         "keywords": "रामप्रसाद बिस्मिल, काकोरी, हिंदुस्तान रिपब्लिकन एसोसिएशन, स्वतंत्रता सेनानी, क्रांतिकारी, Ram Prasad Bismil"
     },
     {
-    "id": 26,
+    "id": 44,
     "title": "गीत - दिसंबर मास",
     "category": "गीत",
     "description": "भारत की गौरवशाली संस्कृति, ऋषि परंपरा, वीरता और बलिदान की प्रेरणा देने वाला राष्ट्रभक्ति गीत।",
@@ -57,7 +57,7 @@
     "keywords": "bharat, hindustan, hindu, rishi parampara, bharatiya sanskriti, rashtrabhakti, deshbhakti, veerta, balidan, tyag, vishwaguru bharat, bharat gaurav, patriotism, geet"
 },
 {
-    "id": 30,
+    "id": 39,
     "title": "गीत - जनवरी मास",
     "category": "गीत",
     "description": "राष्ट्रजागरण, संगठन, देशभक्ति और राष्ट्रीय एकता के लिए जन-जन को जागृत करने वाला प्रेरणादायक गीत।",
@@ -114,7 +114,7 @@
     "keywords": "abhimanyu, youth power, bharat, rashtrabhakti, veerta, shivaji, maharana pratap, eklavya, lav kush, chandragupata, bhagat singh, sukhdev, chandrasekhar azad, dr keshav baliram hedgewar, madhav sadashiv golwalkar, rashtra raksha, patriotism, geet"
 },
 {
-    "id": 27,
+    "id": 43,
     "title": "अमृत वचन - दिसंबर मास",
     "category": "अमृत वचन",
     "description": "युवाओं की राष्ट्र निर्माण में सक्रिय भागीदारी और कर्तव्यपालन का संदेश।",
@@ -126,7 +126,7 @@
     "keywords": "madhukar dattatreya deoras, youth power, nation building, national development, duties, responsibility, leadership, राष्ट्र निर्माण, युवा शक्ति, कर्तव्य, अमृत वचन"
 },
 {
-    "id": 31,
+    "id": 38,
     "title": "अमृत वचन - जनवरी मास",
     "category": "अमृत वचन",
     "description": "विपरीत परिस्थितियों में भी निष्ठा, समर्पण और निरंतर कर्म करते रहने की प्रेरणा।",
@@ -139,7 +139,7 @@
     "keywords": "chhatrapati shivaji maharaj, dedication, determination, perseverance, hard work, adversity, time, courage, निष्ठा, समर्पण, धैर्य, कर्म, प्रेरणा, अमृत वचन"
 },
 {
-    "id": 35,
+    "id": 33,
     "title": "अमृत वचन - फरवरी मास",
     "category": "अमृत वचन",
     "description": "राष्ट्र को भूमि से बढ़कर जीवंत सांस्कृतिक चेतना और सभ्यतागत पहचान मानने का संदेश।",
@@ -153,7 +153,7 @@
 },
 
 {
-    "id": 28,
+    "id": 42,
     "title": "सुभाषित - दिसंबर मास",
     "category": "सुभाषित",
     "description": "प्रकृति के प्रति सम्मान और वायु, जल तथा धरती के महत्व को समझाने वाला गुरु ग्रंथ साहिब जी का संदेश।",
@@ -171,7 +171,7 @@
     "keywords": "guru granth sahib, nature, environment, prakriti, air, water, earth, environmental conservation, nature worship, ecological balance, प्रकृति संरक्षण, पर्यावरण, सुभाषित"
 },
 {
-    "id": 32,
+    "id": 37,
     "title": "सुभाषित - जनवरी मास",
     "category": "सुभाषित",
     "description": "वसुधैव कुटुम्बकम् की उदात्त भावना और संपूर्ण विश्व को एक परिवार मानने का संदेश।",
@@ -187,7 +187,7 @@
     "keywords": "vasudhaiva kutumbakam, mahopanishad, universal brotherhood, world family, humanity, unity, universal love, उदारता, विश्व बंधुत्व, भारतीय संस्कृति, मानवता, सुभाषित"
 },
 {
-    "id": 36,
+    "id": 32,
     "title": "सुभाषित - फरवरी मास",
     "category": "सुभाषित",
     "description": "इंद्रिय संयम, मन की शक्ति, विवेक और आत्मज्ञान की श्रेष्ठता का संदेश देने वाला भगवद्गीता का श्लोक।",
