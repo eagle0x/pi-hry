@@ -11,6 +11,7 @@
     {
         "id": 14,
         "title": "सुभाषित - अगस्त मास",
+        "period": "2026-08",
         "category": "सुभाषित",
         "description": "परिश्रम और पुरुषार्थ का महत्व बताने वाला सुभाषित।",
         "content": [
@@ -26,6 +27,7 @@
     {
         "id": 13,
         "title": "अमृत वचन - अगस्त मास",
+        "period": "2026-08",
         "category": "अमृत वचन",
         "description": "श्रद्धा और दृढ़ संकल्प की शक्ति पर गुरुजी का संदेश।",
         "content": [
@@ -40,6 +42,7 @@
     {
     "id": 12,
     "title": "गीत - अगस्त मास",
+    "period": "2026-08",
     "category": "गीत",
     "description": "राष्ट्रभक्ति, संस्कृति और वीरता का ओजस्वी गीत।",
     "content": [
@@ -72,6 +75,7 @@
     {
       "id": 11,
       "title": "प्रेरक प्रसंग - अगस्त मास",
+      "period": "2026-08",
       "category": "प्रेरक प्रसंग",
       "description": "ग्राम्य विकास को जनभागीदारी और संस्कारों से जोड़ने वाले सुरेन्द्र सिंह चौहान का प्रेरक जीवन।",
       "keywords": "Surendra Singh Chauhan, rural development, village development, Mohad village, ideal village, community participation, self-reliance, organic farming, social service, RSS service activities, Nanaji Deshmukh, Gramodaya, environmental conservation, rural leadership, village empowerment",
@@ -107,6 +111,7 @@
     {
         "id": 9,
         "title": "सुभाषित - जुलाई मास",
+        "period": "2026-07",
         "category": "सुभाषित",
         "description": "मातृभूमि के प्रति सर्वोच्च प्रेम का संदेश।",
         "content": [
@@ -124,6 +129,7 @@
     {
         "id": 8,
         "title": "अमृत वचन - जुलाई मास",
+        "period": "2026-07",
         "category": "अमृत वचन",
         "description": "कार्य की गति और उद्देश्य प्राप्ति पर डॉ. हेडगेवार का चिंतन।",
         "content": [
@@ -137,6 +143,7 @@
     {
     "id": 7,
     "title": "गीत - जुलाई मास",
+    "period": "2026-07",
     "category": "गीत",
     "featured": false,
     "description": "मातृभूमि, वीरता और राष्ट्रभक्ति से ओतप्रोत प्रेरणादायी गीत।",
@@ -199,6 +206,7 @@
     {
       "id": 6,
       "title": "प्रेरक प्रसंग - जुलाई मास",
+      "period": "2026-07",
       "category": "प्रेरक प्रसंग",
       "description": "वैज्ञानिक दृष्टि, मानवतावादी संवेदना और वेदान्त आधारित शिक्षा के माध्यम से राष्ट्रनिर्माण का प्रेरक चिंतन।",
       "keywords": "scientific temper, humanistic values, spirituality, Swami Vivekananda, Vedanta, education, character building, human resource development, critical thinking, rational inquiry, Indian philosophy, student life, teachers, nation building, spiritual development, cultural values",
@@ -259,6 +267,7 @@
     {
         "id": 4,
         "title": "सुभाषित - जून मास",
+        "period": "2026-06",
         "category": "सुभाषित",
         "description": "बड़ों के सम्मान और सेवा का महत्व बताने वाला प्रेरक सुभाषित।",
         "content": [
@@ -275,6 +284,7 @@
     {
         "id": 3,
         "title": "अमृत वचन - जून मास",
+        "period": "2026-06",
         "category": "अमृत वचन",
         "description": "भारत की महान सांस्कृतिक एवं वैज्ञानिक परंपरा पर स्वामी विवेकानंद का विचार।",
         "content": [
@@ -288,6 +298,7 @@
     {
         "id": 2,
         "title": "गीत - जून मास",
+        "period": "2026-06",
         "category": "गीत",
         "description": "देशभक्ति और परहित की भावना जगाने वाला प्रेरक गीत।",
         "content": [
@@ -314,6 +325,7 @@
     {
       "id": 1,
       "title": "प्रेरक प्रसंग - जून मास",
+      "period": "2026-06",
       "category": "प्रेरक प्रसंग",
       "description": "छत्रपति शिवाजी महाराज के सुशासन, दूरदर्शिता, न्यायप्रियता एवं राष्ट्रदृष्टि का प्रेरक प्रसंग।",
       "keywords": "Shivaji Maharaj, Chhatrapati Shivaji Maharaj, Good Governance, Swarajya, Hindavi Swarajya, Justice, Leadership, Nation Building, Inspirational Story, Shivaji Administration",
