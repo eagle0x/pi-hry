@@ -1,36 +1,38 @@
-/* Archive page: older monthly content and the full biography collection. */
+/* Archive page: all archived articles and biographies share one monthly collection. */
 (function () {
     "use strict";
 
     const contentContainer = document.getElementById("archiveContentContainer");
-    const peopleContainer = document.getElementById("archivePeopleContainer");
     const searchInput = document.getElementById("archiveSearch");
     const yearFilter = document.getElementById("archiveYearFilter");
-    const contentPanel = document.getElementById("archiveContentPanel");
-    const biographyPanel = document.getElementById("archiveBiographyPanel");
     const modal = document.getElementById("articleModal");
     const modalTitle = document.getElementById("modalTitle");
     const modalBody = document.getElementById("modalBody");
 
     let allArticles = [];
     let archivedArticles = [];
-    let people = [];
-    let activeTab = "content";
     let activeCategory = "सभी";
     let searchTerm = "";
     let selectedYear = "all";
 
     function articleMatches(article, query) {
         const content = Array.isArray(article.content) ? article.content.join(" ") : article.content;
-        return [article.title, article.description, article.category, article.keywords, content]
+        return [article.title, article.name, article.description, article.category, article.keywords, content]
             .join(" ").toLocaleLowerCase().includes(query);
     }
 
-    function personMatches(person, query) {
-        return `${person.name || ""} ${person.description || ""}`.toLocaleLowerCase().includes(query);
+    function attachCardBehavior(card, open) {
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+        });
+        return card;
     }
 
     function createArticleCard(article) {
+        const isBiography = SakhaCore.isBiography(article);
         const card = document.createElement("article");
         const cssClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet" })[article.category] || "";
         card.className = `card modern-card ${cssClass}`;
@@ -42,46 +44,22 @@
         top.appendChild(category);
         const title = document.createElement("h3");
         title.className = "card-title";
-        title.textContent = article.title || "";
+        title.textContent = article.title || article.name || "";
         const description = document.createElement("p");
         description.className = "card-desc";
         description.textContent = article.description || "";
         const footer = document.createElement("div");
         footer.className = "card-footer";
-        footer.textContent = SiteLang.t("readMore");
+        footer.textContent = isBiography ? SiteLang.t("readBiography") : SiteLang.t("readMore");
         card.append(top, title, description, footer);
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        const open = () => SakhaCore.openArticle(article, modal, modalTitle, modalBody);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
-        });
-        return card;
-    }
 
-    function createPersonCard(person) {
-        const card = document.createElement("article");
-        card.className = "card bio-text-card";
-        const body = document.createElement("div");
-        body.className = "card-body";
-        const title = document.createElement("h3");
-        title.textContent = person.name || "";
-        const description = document.createElement("p");
-        description.textContent = person.description || "";
-        const link = document.createElement("div");
-        link.className = "bio-card-link";
-        link.textContent = SiteLang.t("readBiography");
-        body.append(title, description, link);
-        card.appendChild(body);
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        const open = () => SakhaCore.openBiography(person, modal, modalTitle, modalBody);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") { event.preventDefault(); open(); }
+        return attachCardBehavior(card, () => {
+            if (isBiography) {
+                SakhaCore.openBiography(article, modal, modalTitle, modalBody);
+            } else {
+                SakhaCore.openArticle(article, modal, modalTitle, modalBody);
+            }
         });
-        return card;
     }
 
     function populateYearFilter(items) {
@@ -102,13 +80,12 @@
 
     function renderContent() {
         contentContainer.innerHTML = "";
-        let filtered = archivedArticles.filter((article) => {
+        const filtered = archivedArticles.filter((article) => {
             const categoryOk = activeCategory === "सभी" || article.category === activeCategory;
             const yearOk = selectedYear === "all" || (article._period || "").startsWith(`${selectedYear}-`);
             const searchOk = !searchTerm || articleMatches(article, searchTerm);
             return categoryOk && yearOk && searchOk;
-        });
-        filtered.sort(SakhaCore.sortNewestFirst);
+        }).sort(SakhaCore.sortNewestFirst);
 
         const groups = new Map();
         filtered.forEach((article) => {
@@ -139,40 +116,14 @@
         });
 
         document.getElementById("archiveContentEmpty").hidden = filtered.length !== 0;
-        document.getElementById("archiveContentEmpty").textContent = SiteLang.t("archiveEmpty");
+        document.getElementById("archiveContentEmpty").textContent = searchTerm ? SiteLang.t("noResults") : SiteLang.t("archiveEmpty");
         document.getElementById("archiveContentSummary").textContent = `${SiteLang.t("collectionCount")}: ${filtered.length}`;
     }
 
-    function renderPeople() {
-        peopleContainer.innerHTML = "";
-        const visible = people.filter((person) => !searchTerm || personMatches(person, searchTerm));
-        visible.forEach((person) => peopleContainer.appendChild(createPersonCard(person)));
-        document.getElementById("archivePeopleEmpty").hidden = visible.length !== 0;
-        document.getElementById("archivePeopleEmpty").textContent = SiteLang.t("noResults");
-    }
-
-    function setTab(tab) {
-        activeTab = tab;
-        const isContent = tab === "content";
-        contentPanel.hidden = !isContent;
-        biographyPanel.hidden = isContent;
-        document.getElementById("contentTab").classList.toggle("active", isContent);
-        document.getElementById("biographyTab").classList.toggle("active", !isContent);
-        document.getElementById("contentTab").setAttribute("aria-selected", String(isContent));
-        document.getElementById("biographyTab").setAttribute("aria-selected", String(!isContent));
-        yearFilter.hidden = !isContent;
-        document.getElementById("archiveCategoryChips").hidden = !isContent;
-        renderContent();
-        renderPeople();
-    }
-
     function setupUI() {
-        document.getElementById("contentTab").addEventListener("click", () => setTab("content"));
-        document.getElementById("biographyTab").addEventListener("click", () => setTab("biography"));
         searchInput.addEventListener("input", () => {
             searchTerm = searchInput.value.trim().toLocaleLowerCase();
             renderContent();
-            renderPeople();
         });
         yearFilter.addEventListener("change", () => {
             selectedYear = yearFilter.value;
@@ -212,12 +163,11 @@
         setupUI();
         loadFooter();
         try {
-            [allArticles, people] = await Promise.all([SakhaCore.loadArticles(), SakhaCore.loadPeople()]);
+            allArticles = await SakhaCore.loadArticles();
             archivedArticles = allArticles.filter((article) => SakhaCore.isArchivedArticle(article));
             archivedArticles.sort(SakhaCore.sortNewestFirst);
             populateYearFilter(archivedArticles);
             renderContent();
-            renderPeople();
         } catch (error) {
             console.error("Archive loading failed", error);
             document.getElementById("archiveContentEmpty").hidden = false;
@@ -231,7 +181,6 @@
     window.addEventListener("site-language-change", () => {
         populateYearFilter(archivedArticles);
         renderContent();
-        renderPeople();
     });
     init();
 })();

@@ -103,9 +103,13 @@
         return [...byId.values(), ...noId].map(attachPeriod);
     }
 
-    async function loadPeople() {
-        const people = await fetchJSON("biographies/people.json");
-        return Array.isArray(people) ? people : [];
+    function isBiography(item) {
+        return Boolean(item && (
+            item.type === "biography" ||
+            item.kind === "biography" ||
+            item.contentType === "biography" ||
+            item.category === "जीवनी"
+        ));
     }
 
     function currentMonthIndex(date = new Date()) {
@@ -231,7 +235,11 @@
         let profile = person;
         if (person.file) {
             try {
-                profile = await fetchJSON(`biographies/${person.file}`);
+                const biographyFile = String(person.file).replace(/^\/+/, "");
+                if (biographyFile.split("/").some((part) => part === ".." || part === ".")) {
+                    throw new Error("Invalid biography file path");
+                }
+                profile = await fetchJSON(`biographies/${biographyFile}`);
             } catch (error) {
                 console.error(`Could not load biography file ${person.file}`, error);
                 profile = person;
@@ -269,7 +277,7 @@
     }
 
     window.SakhaCore = {
-        escapeHTML, loadArticles, loadPeople, periodFromArticle, periodIndex,
+        escapeHTML, loadArticles, isBiography, periodFromArticle, periodIndex,
         currentMonthIndex, latestWindowStart, isInLatestWindow, isArchivedArticle,
         isFutureArticle, sortNewestFirst, monthLabel, displayCategory,
         openArticle, openBiography, closeModal, contentToHTML

@@ -1,4 +1,4 @@
-/* Homepage logic: latest three months, biography cards, search, modal and statistics. */
+/* Homepage logic: latest content cards, biography index cards, search, modal and statistics. */
 (function () {
     "use strict";
 
@@ -24,16 +24,32 @@
     }
 
     function articleMatches(article, query) {
-        const haystack = [article.title, article.description, article.category, article.keywords,
-            ...(Array.isArray(article.content) ? article.content : [article.content])].join(" ");
+        const body = Array.isArray(article.content) ? article.content : [article.content];
+        const haystack = [article.title, article.name, article.description, article.category,
+            article.keywords, ...body].join(" ");
         return textMatches(haystack, query);
     }
 
     function personMatches(person, query) {
-        return textMatches(`${person.name || ""} ${person.description || ""}`, query);
+        return textMatches(`${person.name || ""} ${person.description || ""} ${person.keywords || ""}`, query);
     }
 
+    function attachCardBehavior(card, open) {
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.addEventListener("click", open);
+        card.addEventListener("keydown", (event) => {
+            if (event.key === "Enter" || event.key === " ") {
+                event.preventDefault();
+                open();
+            }
+        });
+        return card;
+    }
+
+    /* The latest-content card layout is shared by ordinary articles and biographies. */
     function createArticleCard(article) {
+        const isBiography = SakhaCore.isBiography(article);
         const card = document.createElement("article");
         const categoryClass = ({ "सुभाषित": "subhashit", "अमृत वचन": "amrit", "गीत": "geet" })[article.category] || "";
         card.className = `card modern-card ${categoryClass}`;
@@ -47,7 +63,7 @@
 
         const title = document.createElement("h3");
         title.className = "card-title";
-        title.textContent = article.title || "";
+        title.textContent = article.title || article.name || "";
 
         const description = document.createElement("p");
         description.className = "card-desc";
@@ -55,29 +71,26 @@
 
         const footer = document.createElement("div");
         footer.className = "card-footer";
-        footer.textContent = SiteLang.t("readMore");
+        footer.textContent = isBiography ? SiteLang.t("readBiography") : SiteLang.t("readMore");
 
         card.append(top, title, description, footer);
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        const open = () => SakhaCore.openArticle(article, modal, modalTitle, modalBody);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                open();
+        return attachCardBehavior(card, () => {
+            if (isBiography) {
+                SakhaCore.openBiography(article, modal, modalTitle, modalBody);
+            } else {
+                SakhaCore.openArticle(article, modal, modalTitle, modalBody);
             }
         });
-        return card;
     }
 
+    /* This is the existing, separate महापुरुषों की जीवनी presentation. */
     function createBiographyCard(person) {
         const card = document.createElement("article");
         card.className = "card bio-text-card";
         const body = document.createElement("div");
         body.className = "card-body";
         const title = document.createElement("h3");
-        title.textContent = person.name || "";
+        title.textContent = person.name || person.title || "";
         const description = document.createElement("p");
         description.textContent = person.description || "";
         const link = document.createElement("div");
@@ -85,32 +98,24 @@
         link.textContent = SiteLang.t("readBiography");
         body.append(title, description, link);
         card.appendChild(body);
-        card.tabIndex = 0;
-        card.setAttribute("role", "button");
-        const open = () => SakhaCore.openBiography(person, modal, modalTitle, modalBody);
-        card.addEventListener("click", open);
-        card.addEventListener("keydown", (event) => {
-            if (event.key === "Enter" || event.key === " ") {
-                event.preventDefault();
-                open();
-            }
-        });
-        return card;
+        return attachCardBehavior(card, () => SakhaCore.openBiography(person, modal, modalTitle, modalBody));
     }
 
     function renderArticles() {
         latestContainer.innerHTML = "";
         let visible = latestArticles.filter((article) => article.category !== "प्रेरक प्रसंग");
-        if (activeCategory !== "सभी" && activeCategory !== "जीवनी") {
+
+        if (activeCategory !== "सभी") {
             visible = visible.filter((article) => article.category === activeCategory);
         }
         if (searchTerm) visible = visible.filter((article) => articleMatches(article, searchTerm));
 
-        if (activeCategory === "जीवनी") visible = [];
-        visible.sort(SakhaCore.sortNewestFirst).forEach((article) => latestContainer.appendChild(createArticleCard(article)));
+        visible.sort(SakhaCore.sortNewestFirst)
+            .forEach((article) => latestContainer.appendChild(createArticleCard(article)));
+
         latestEmpty.hidden = visible.length !== 0;
         latestEmpty.textContent = searchTerm ? SiteLang.t("noResults") : SiteLang.t("archiveEmpty");
-        latestSection.hidden = activeCategory === "जीवनी";
+        latestSection.hidden = false;
     }
 
     function renderPeople() {
@@ -147,14 +152,8 @@
                 setActiveChip(activeCategory);
                 renderArticles();
                 renderPeople();
-                if (activeCategory === "जीवनी") {
-                    biographySection.hidden = false;
-                    biographySection.scrollIntoView({ behavior: "smooth", block: "start" });
-                } else if (activeCategory !== "सभी") {
-                    latestSection.hidden = false;
+                if (activeCategory !== "सभी") {
                     latestSection.scrollIntoView({ behavior: "smooth", block: "start" });
-                } else {
-                    latestSection.hidden = false;
                 }
             });
         });
@@ -194,7 +193,6 @@
             }
             renderArticles();
             renderPeople();
-            if (searchTerm) biographySection.hidden = false;
         });
     }
 
@@ -241,9 +239,8 @@
         randomQuote();
 
         try {
-            const results = await Promise.all([SakhaCore.loadArticles(), SakhaCore.loadPeople()]);
-            allArticles = results[0];
-            allPeople = results[1];
+            allArticles = await SakhaCore.loadArticles();
+            allPeople = allArticles.filter(SakhaCore.isBiography);
             const current = new Date();
             latestArticles = allArticles.filter((article) => SakhaCore.isInLatestWindow(article, current));
             latestArticles.sort(SakhaCore.sortNewestFirst);
