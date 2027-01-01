@@ -241,9 +241,11 @@
         try {
             allArticles = await SakhaCore.loadArticles();
             allPeople = allArticles.filter(SakhaCore.isBiography);
-            const current = new Date();
-            latestArticles = allArticles.filter((article) => SakhaCore.isInLatestWindow(article, current));
-            latestArticles.sort(SakhaCore.sortNewestFirst);
+            // Always show the 3 newest entries by their archive dates,
+            // regardless of the current date.
+            latestArticles = [...allArticles]
+                .sort(SakhaCore.sortNewestFirst)
+                .slice(0, 3);
             const note = document.getElementById("latestPeriodNote");
             if (note) note.textContent = SiteLang.t("latestWindow");
             updateStats();
