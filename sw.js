@@ -12,7 +12,8 @@ const APP_SHELL = [
     "./site-core.js",
     "./script.js",
     "./puraleikh.js",
-    "./articles/manifest.json"
+    "./articles/manifest.json",
+    "./videos/flag.mp4"
 ];
 
 self.addEventListener("install", (event) => {
@@ -93,20 +94,24 @@ self.addEventListener("fetch", (event) => {
         return;
     }
 
-    // Images, videos and other static assets: cache-first.
+    
+    // Images and videos: cache-first, network fallback.
     event.respondWith((async () => {
         const cache = await caches.open(CACHE_NAME);
-
         const cached = await cache.match(request);
 
         if (cached) return cached;
 
-        const response = await fetch(request);
+        try {
+            const response = await fetch(request);
 
-        if (response.ok) {
-            await cache.put(request, response.clone());
+            if (response.ok || response.type === "opaque") {
+                await cache.put(request, response.clone());
+            }
+
+            return response;
+        } catch (error) {
+            throw error;
         }
-
-        return response;
     })());
 });
